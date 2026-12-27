@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="accion_constancia_pago" model="ir.actions.report">
+        <field name="name">Constancia de pago</field>
+        <field name="model">cobro.pago</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cobros_pyme.constancia_pago</field>
+        <field name="print_report_name">'Constancia - %s' % object.cuenta_id.name</field>
+        <field name="binding_model_id" ref="model_cobro_pago"/>
+    </record>
+    <template id="constancia_pago">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="pago">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Constancia de pago</h2>
+                        <p>Recibimos de <strong><span t-field="pago.partner_id.name"/></strong> el siguiente pago:</p>
+                        <table class="table table-sm">
+                            <tr><td>Cuenta</td><td><span t-field="pago.cuenta_id.name"/></td></tr>
+                            <tr><td>Concepto</td><td><span t-field="pago.cuenta_id.concepto"/></td></tr>
+                            <tr><td>Fecha de pago</td><td><span t-field="pago.fecha"/></td></tr>
+                            <tr><td>Medio de pago</td><td><span t-field="pago.medio"/></td></tr>
+                            <tr t-if="pago.referencia"><td>N.º de operación</td><td><span t-field="pago.referencia"/></td></tr>
+                            <tr><td><strong>Monto recibido</strong></td><td><strong><span t-field="pago.monto"/></strong></td></tr>
+                            <tr><td>Saldo actual de la cuenta</td><td><span t-field="pago.cuenta_id.saldo"/></td></tr>
+                        </table>
+                        <p class="text-muted">Documento interno. No reemplaza a la boleta o factura electrónica.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

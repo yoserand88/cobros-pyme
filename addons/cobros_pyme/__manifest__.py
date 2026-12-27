@@ -1,0 +1,21 @@
+{
+    "name": "Cobros PYME",
+    "version": "19.0.1.0.0",
+    "summary": "Control de cuentas por cobrar y pagos para pequeñas empresas",
+    "author": "Christian Zapata Mendo",
+    "category": "Sales",
+    "license": "LGPL-3",
+    "depends": ["mail"],
+    "data": [
+        "security/cobros_security.xml",
+        "security/ir.model.access.csv",
+        "data/secuencia.xml",
+        "report/constancia_pago.xml",
+        "views/cobro_pago_views.xml",
+        "views/cobro_cuenta_views.xml",
+        "views/menus.xml",
+    ],
+    "demo": ["demo/demo.xml"],
+    "application": True,
+    "installable": True,
+}

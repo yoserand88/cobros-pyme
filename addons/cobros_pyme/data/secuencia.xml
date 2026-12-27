@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="secuencia_cuenta" model="ir.sequence">
+        <field name="name">Cuentas por cobrar</field>
+        <field name="code">cobro.cuenta</field>
+        <field name="prefix">CXC-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_cobros" name="Cobros" web_icon="cobros_pyme,static/description/icon.png"
+              groups="grupo_usuario" sequence="20"/>
+    <menuitem id="menu_cuentas" name="Cuentas por cobrar" parent="menu_cobros" action="accion_cuentas" sequence="10"/>
+    <menuitem id="menu_pagos" name="Pagos recibidos" parent="menu_cobros" action="accion_pagos" sequence="20"/>
+</odoo>

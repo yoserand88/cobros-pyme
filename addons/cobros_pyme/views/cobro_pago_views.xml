@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cobro_pago_view_list" model="ir.ui.view">
+        <field name="name">cobro.pago.list</field>
+        <field name="model">cobro.pago</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="fecha"/>
+                <field name="cuenta_id"/>
+                <field name="partner_id"/>
+                <field name="medio"/>
+                <field name="referencia"/>
+                <field name="monto" sum="Total cobrado"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="cobro_pago_view_form" model="ir.ui.view">
+        <field name="name">cobro.pago.form</field>
+        <field name="model">cobro.pago</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="%(accion_constancia_pago)d" type="action" string="Imprimir constancia" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cuenta_id" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="fecha"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="monto"/>
+                            <field name="medio"/>
+                            <field name="referencia"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="cobro_pago_view_form_rapido" model="ir.ui.view">
+        <field name="name">cobro.pago.form.rapido</field>
+        <field name="model">cobro.pago</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="cuenta_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="monto"/>
+                    <field name="fecha"/>
+                    <field name="medio" widget="radio"/>
+                    <field name="referencia" invisible="medio == 'efectivo'"/>
+                </group>
+                <footer>
+                    <button name="action_guardar" type="object" string="Registrar pago" class="btn-primary"/>
+                    <button special="cancel" string="Cancelar" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="cobro_pago_view_search" model="ir.ui.view">
+        <field name="name">cobro.pago.search</field>
+        <field name="model">cobro.pago</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="cuenta_id"/>
+                <field name="referencia"/>
+                <filter name="por_fecha" string="Fecha" date="fecha"/>
+                <group>
+                    <filter name="por_medio" string="Medio de pago" context="{'group_by': 'medio'}"/>
+                    <filter name="por_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="cobro_pago_view_graph" model="ir.ui.view">
+        <field name="name">cobro.pago.graph</field>
+        <field name="model">cobro.pago</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="medio"/>
+                <field name="monto" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="accion_pagos" model="ir.actions.act_window">
+        <field name="name">Pagos recibidos</field>
+        <field name="res_model">cobro.pago</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+</odoo>

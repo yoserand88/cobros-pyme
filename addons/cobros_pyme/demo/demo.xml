@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Datos ficticios: nombres, montos y operaciones inventados. -->
+<odoo noupdate="1">
+    <record id="base.PEN" model="res.currency"><field name="active" eval="True"/></record>
+    <record id="base.main_company" model="res.company"><field name="currency_id" ref="base.PEN"/></record>
+    <record id="cliente_bodega" model="res.partner"><field name="name">Bodega Los Andes (demo)</field><field name="phone">900 000 001</field></record>
+    <record id="cliente_taller" model="res.partner"><field name="name">Taller Mecánico Rivera (demo)</field><field name="phone">900 000 002</field></record>
+    <record id="cliente_botica" model="res.partner"><field name="name">Botica Santa Clara (demo)</field><field name="phone">900 000 003</field></record>
+    <record id="cliente_cafe" model="res.partner"><field name="name">Café del Parque (demo)</field><field name="phone">900 000 004</field></record>
+    <record id="cuenta_1" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_bodega"/>
+        <field name="concepto">Pedido de abarrotes</field>
+        <field name="monto">850</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-40)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=-12)).date()"/>
+    </record>
+    <record id="pago_1_1" model="cobro.pago">
+        <field name="cuenta_id" ref="cuenta_1"/>
+        <field name="monto">300</field>
+        <field name="medio">yape</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-20)).date()"/>
+        <field name="referencia">0001234</field>
+    </record>
+    <record id="cuenta_2" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_taller"/>
+        <field name="concepto">Mantenimiento mensual</field>
+        <field name="monto">1200</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-35)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=-5)).date()"/>
+    </record>
+    <record id="cuenta_3" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_botica"/>
+        <field name="concepto">Instalación de estantes</field>
+        <field name="monto">2400</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-30)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=10)).date()"/>
+    </record>
+    <record id="pago_3_1" model="cobro.pago">
+        <field name="cuenta_id" ref="cuenta_3"/>
+        <field name="monto">1000</field>
+        <field name="medio">transferencia</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-15)).date()"/>
+        <field name="referencia">0098765</field>
+    </record>
+    <record id="cuenta_4" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_cafe"/>
+        <field name="concepto">Servicio de limpieza</field>
+        <field name="monto">480</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-10)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=15)).date()"/>
+    </record>
+    <record id="cuenta_5" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_bodega"/>
+        <field name="concepto">Reparación de vitrina</field>
+        <field name="monto">350</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-50)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=-20)).date()"/>
+    </record>
+    <record id="pago_5_1" model="cobro.pago">
+        <field name="cuenta_id" ref="cuenta_5"/>
+        <field name="monto">350</field>
+        <field name="medio">efectivo</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-22)).date()"/>
+    </record>
+    <record id="cuenta_6" model="cobro.cuenta">
+        <field name="partner_id" ref="cliente_cafe"/>
+        <field name="concepto">Diseño de carta</field>
+        <field name="monto">600</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-25)).date()"/>
+        <field name="fecha_vencimiento" eval="(datetime.now() + timedelta(days=-3)).date()"/>
+    </record>
+    <record id="pago_6_1" model="cobro.pago">
+        <field name="cuenta_id" ref="cuenta_6"/>
+        <field name="monto">200</field>
+        <field name="medio">plin</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-18)).date()"/>
+        <field name="referencia">0004321</field>
+    </record>
+    <record id="pago_6_2" model="cobro.pago">
+        <field name="cuenta_id" ref="cuenta_6"/>
+        <field name="monto">400</field>
+        <field name="medio">yape</field>
+        <field name="fecha" eval="(datetime.now() + timedelta(days=-4)).date()"/>
+        <field name="referencia">0005678</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+# Claves
+.env
+
+# Datos y respaldos: nunca deben subirse
+*.dump
+*.sql
+*.zip
+filestore/
+
+# Python y editores
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store

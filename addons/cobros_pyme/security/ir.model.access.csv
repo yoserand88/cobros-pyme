@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acceso_cuenta_usuario,cuenta usuario,model_cobro_cuenta,grupo_usuario,1,1,1,0
+acceso_cuenta_admin,cuenta administrador,model_cobro_cuenta,grupo_administrador,1,1,1,1
+acceso_pago_usuario,pago usuario,model_cobro_pago,grupo_usuario,1,0,1,0
+acceso_pago_admin,pago administrador,model_cobro_pago,grupo_administrador,1,1,1,1

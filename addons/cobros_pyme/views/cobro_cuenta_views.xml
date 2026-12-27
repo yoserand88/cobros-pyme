@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cobro_cuenta_view_list" model="ir.ui.view">
+        <field name="name">cobro.cuenta.list</field>
+        <field name="model">cobro.cuenta</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="vencido" decoration-muted="state == 'anulado'">
+                <field name="vencido" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="concepto"/>
+                <field name="fecha_vencimiento"/>
+                <field name="dias_atraso" string="Atraso" invisible="not vencido"/>
+                <field name="monto" sum="Total"/>
+                <field name="pagado" sum="Pagado"/>
+                <field name="saldo" sum="Por cobrar"/>
+                <field name="state" widget="badge" decoration-success="state == 'pagado'"
+                       decoration-warning="state == 'parcial'" decoration-info="state == 'pendiente'"/>
+            </list>
+        </field>
+    </record>
+    <record id="cobro_cuenta_view_kanban" model="ir.ui.view">
+        <field name="name">cobro.cuenta.kanban</field>
+        <field name="model">cobro.cuenta</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="currency_id"/>
+                <field name="vencido"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="partner_id" class="fw-bold"/>
+                            <field name="saldo" widget="monetary" class="fw-bold"/>
+                        </div>
+                        <field name="concepto"/>
+                        <div class="d-flex justify-content-between">
+                            <span t-att-class="record.vencido.raw_value ? 'text-danger' : 'text-muted'">
+                                Vence: <field name="fecha_vencimiento"/>
+                            </span>
+                            <field name="state"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="cobro_cuenta_view_form" model="ir.ui.view">
+        <field name="name">cobro.cuenta.form</field>
+        <field name="model">cobro.cuenta</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_registrar_pago" type="object" string="Registrar pago"
+                            class="btn-primary" invisible="not id or state not in ('pendiente', 'parcial')"/>
+                    <button name="action_recordar_whatsapp" type="object" string="Recordar por WhatsApp"
+                            invisible="not id or state not in ('pendiente', 'parcial')"/>
+                    <button name="action_anular" type="object" string="Anular"
+                            confirm="¿Anular esta cuenta por cobrar?" invisible="not id or state != 'pendiente'"/>
+                    <button name="action_reactivar" type="object" string="Reactivar"
+                            invisible="state != 'anulado'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pendiente,parcial,pagado"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Vencido" bg_color="text-bg-danger" invisible="not vencido"/>
+                    <field name="vencido" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="concepto" placeholder="Ej.: Servicio de mantenimiento de octubre"/>
+                            <field name="fecha"/>
+                            <field name="fecha_vencimiento"/>
+                            <field name="dias_atraso" invisible="not vencido"/>
+                        </group>
+                        <group>
+                            <field name="monto" readonly="state in ('pagado', 'anulado')"/>
+                            <field name="pagado"/>
+                            <field name="saldo" class="fw-bold"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="pagos" string="Pagos">
+                            <field name="pago_ids" readonly="1">
+                                <list>
+                                    <field name="fecha"/>
+                                    <field name="medio"/>
+                                    <field name="referencia"/>
+                                    <field name="monto" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <button name="%(accion_constancia_pago)d" type="action" string="Constancia" icon="fa-print"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="notas" string="Notas"><field name="notas"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="cobro_cuenta_view_search" model="ir.ui.view">
+        <field name="name">cobro.cuenta.search</field>
+        <field name="model">cobro.cuenta</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="concepto"/>
+                <filter name="por_cobrar" string="Por cobrar" domain="[('state', 'in', ('pendiente', 'parcial'))]"/>
+                <filter name="vencidas" string="Vencidas" domain="[('vencido', '=', True)]"/>
+                <filter name="pagadas" string="Pagadas" domain="[('state', '=', 'pagado')]"/>
+                <separator/>
+                <filter name="por_vencimiento" string="Vencimiento" date="fecha_vencimiento"/>
+                <group>
+                    <filter name="grupo_cliente" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                    <filter name="grupo_estado" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="grupo_mes" string="Mes de vencimiento" context="{'group_by': 'fecha_vencimiento:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="cobro_cuenta_view_graph" model="ir.ui.view">
+        <field name="name">cobro.cuenta.graph</field>
+        <field name="model">cobro.cuenta</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="partner_id"/>
+                <field name="saldo" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="accion_cuentas" model="ir.actions.act_window">
+        <field name="name">Cuentas por cobrar</field>
+        <field name="res_model">cobro.cuenta</field>
+        <field name="view_mode">list,kanban,form,graph,pivot</field>
+        <field name="context">{'search_default_por_cobrar': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra tu primera cuenta por cobrar</p>
+            <p>Anota quién te debe, cuánto y cuándo vence.</p>
+        </field>
+    </record>
+</odoo>
