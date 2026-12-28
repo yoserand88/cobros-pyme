@@ -1,0 +1,10 @@
+# Muestra la demo de tu PC en cualquier celular, gratis y mientras la PC esté encendida.
+# Solo para demostraciones con datos ficticios. Ver docs/publicar.md
+services:
+  odoo:
+    # Publica únicamente la base "yupay" y oculta el administrador de bases de datos.
+    command: ["odoo", "-d", "yupay", "--no-database-list", "--proxy-mode"]
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://odoo:8069"]
+    depends_on: [odoo]

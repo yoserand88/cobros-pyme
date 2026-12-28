@@ -1,6 +1,6 @@
 {
-    "name": "Cobros PYME",
-    "version": "19.0.1.0.0",
+    "name": "Yupay Cobros",
+    "version": "19.0.1.1.0",
     "summary": "Control de cuentas por cobrar y pagos para pequeñas empresas",
     "author": "Christian Zapata Mendo",
     "category": "Sales",

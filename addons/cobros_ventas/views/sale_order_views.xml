@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form" model="ir.ui.view">
+        <field name="name">sale.order.form.cobros</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@id='create_invoice']" position="before">
+                <button name="action_generar_cobros" type="object" string="Generar cuenta por cobrar"
+                        class="btn-primary" groups="cobros_pyme.grupo_usuario"
+                        invisible="state != 'sale' or cobro_vigentes or invoice_count"/>
+            </xpath>
+            <!-- Con cuentas por cobrar vigentes, facturar aquí duplicaría la deuda. -->
+            <xpath expr="//button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible" add="cobro_vigentes" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible" add="cobro_vigentes" separator=" or "/>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_ver_cobros" type="object" class="oe_stat_button" icon="fa-money"
+                        groups="cobros_pyme.grupo_usuario" invisible="not cobro_vigentes">
+                    <field name="cobro_vigentes" invisible="1"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="cobro_saldo" widget="monetary"/></span>
+                        <span class="o_stat_text">Por cobrar</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

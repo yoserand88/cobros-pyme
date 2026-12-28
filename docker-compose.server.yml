@@ -1,0 +1,48 @@
+# Servidor en internet: HTTPS, una base de datos por cliente y sin administrador de bases.
+name: cobros-servidor
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Ejecuta primero servidor/instalar.sh}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./servidor/config:/etc/odoo:ro
+      - ./addons:/mnt/extra-addons:ro
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [odoo]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMINIO: ${DOMINIO}
+    volumes:
+      - ./servidor/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./servidor/sitios:/etc/caddy/sitios:ro
+      - caddy-data:/data
+
+volumes:
+  db-data:
+  odoo-data:
+  caddy-data:

@@ -14,3 +14,10 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# Servidor: configuración con claves, clientes y respaldos
+servidor/config/*
+servidor/sitios/*
+!servidor/config/.gitkeep
+!servidor/sitios/.gitkeep
+respaldos/
